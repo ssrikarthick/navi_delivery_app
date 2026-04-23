@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="32" height="32" rx="6" fill="#0A0A0A"/>
+    <defs>
+        <linearGradient id="navi-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E23744"/>
+            <stop offset="100%" stop-color="#FF7B54"/>
+        </linearGradient>
+    </defs>
+    <path d="M16 4C9.5 4 4 9 4 15.5C4 24.5 16 32 16 32C16 32 28 24.5 28 15.5C28 9 22.5 4 16 4ZM16 20C13.2 20 11 17.8 11 15C11 12.2 13.2 10 16 10C18.8 10 21 12.2 21 15C21 17.8 18.8 20 16 20Z" fill="url(#navi-grad)"/>
+    <circle cx="16" cy="15" r="5.5" fill="#111111" />
+    <path d="M16 11.5L20 15L16 18.5L12 15L16 11.5Z" fill="url(#navi-grad)" />
+</svg>

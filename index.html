@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <!-- Disable zooming for native app feel -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- PWA Settings -->
+    <title>Navi</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#E23744">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Navi">
+    
+    <link rel="stylesheet" href="app.css">
+    
+    <!-- Modern Typography: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <meta name="theme-color" content="#121212">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sticky Header Bar -->
+        <header class="top-bar">
+            <div class="header-content">
+                <div class="brand">
+                    <svg class="brand-icon" style="flex-shrink: 0;" width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="navi-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#E23744"/>
+                                <stop offset="100%" stop-color="#FF7B54"/>
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <path d="M16 2C9.5 2 4 7 4 13.5C4 22.5 16 30 16 30C16 30 28 22.5 28 13.5C28 7 22.5 2 16 2ZM16 18C13.2 18 11 15.8 11 13C11 10.2 13.2 8 16 8C18.8 8 21 10.2 21 13C21 15.8 18.8 18 16 18Z" fill="url(#navi-grad)" filter="url(#glow)"/>
+                        <circle cx="16" cy="13" r="5.5" fill="#111111" />
+                        <path d="M16 9.5L20 13L16 16.5L12 13L16 9.5Z" fill="url(#navi-grad)" />
+                    </svg>
+                    <h1>Navi</h1>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button id="upload-csv-btn" style="background: none; border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 6px; border-radius: 8px; background-color: var(--bg-surface-elevated);">
+                        <span class="material-icons-round" style="font-size: 20px;">upload_file</span>
+                    </button>
+                    <input type="file" id="csv-file-input" accept=".csv, .xlsx, .xls" style="display: none;">
+                    <div class="stats" id="stats-counter">
+                        0 pending
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <span class="material-icons-round search-icon">search</span>
+                <input type="text" id="search-input" placeholder="Search by name or postal code...">
+                <button id="clear-search" class="icon-button hidden">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="tab active" data-filter="pending">Pending</button>
+                <button class="tab" data-filter="completed">Completed</button>
+            </div>
+        </header>
+
+        <!-- Customer List Container -->
+        <main class="list-container" id="customer-list">
+            <!-- Cards will be injected here by app.js -->
+        </main>
+        
+        <!-- Loading Indicator for infinite scroll -->
+        <div id="loader" class="loader">
+            <div class="spinner"></div>
+        </div>
+        
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker for PWA / Offline capability
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(error => {
+                    console.log('ServiceWorker registration failed: ', error);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

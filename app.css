@@ -1,0 +1,367 @@
+/* CSS Reset & Font Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* Remove blue tap highlight on mobile */
+}
+
+:root {
+    /* Brand Colors (Zomato-inspired Red) */
+    --primary: #E23744;
+    --primary-dark: #C62D38;
+    --primary-light: rgba(226, 55, 68, 0.15);
+    
+    /* Premium Dark Theme */
+    --bg-base: #0A0A0A;
+    --bg-surface: #141414;
+    --bg-surface-elevated: #1F1F1F;
+    --bg-glass: rgba(20, 20, 20, 0.85);
+    
+    /* Typography */
+    --text-primary: #FFFFFF;
+    --text-secondary: #B3B3B3;
+    --text-tertiary: #737373;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    /* UI Elements */
+    --border-color: #2E2E2E;
+    --border-radius-lg: 20px;
+    --border-radius-md: 14px;
+    --border-radius-sm: 10px;
+    
+    /* Action Colors */
+    --success: #1DA05C;
+    --success-light: rgba(29, 160, 92, 0.15);
+    --whatsapp: #25D366;
+    --nav-blue: #32A2F9;
+    
+    /* Spacing */
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.5;
+    overscroll-behavior-y: none; /* Prevent pull-to-refresh on mobile */
+}
+
+.app-container {
+    max-width: 600px;
+    margin: 0 auto; /* Center on larger screens, full width on mobile */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- TOP BAR (Sticky & Glassmorphism) --- */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: var(--space-md) var(--space-md) 0 var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-icon {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.brand h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.stats {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+/* --- SEARCH INPUT --- */
+.search-container {
+    position: relative;
+    margin-bottom: var(--space-md);
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    font-size: 20px;
+}
+
+#search-input {
+    width: 100%;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 14px 40px;
+    border-radius: var(--border-radius-md);
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+#search-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+#clear-search {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+}
+
+#clear-search.hidden {
+    display: none;
+}
+
+/* --- FILTER TABS --- */
+.filter-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: -1px; /* Overlap border */
+}
+
+.tab {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 0;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* --- CUSTOMER LIST --- */
+.list-container {
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+/* --- CARD --- */
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.2s, opacity 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:active {
+    transform: scale(0.98);
+}
+
+.card.completed {
+    opacity: 0.6;
+}
+
+.card.completed::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.2);
+    pointer-events: none;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.shop-info {
+    flex: 1;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.shop-info:active {
+    opacity: 0.6;
+}
+
+.shop-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.postal-code {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.postal-icon {
+    font-size: 16px;
+    color: var(--text-tertiary);
+}
+
+/* Status Badge */
+.status-badge {
+    background: var(--bg-surface-elevated);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.card.completed .status-badge {
+    background: var(--success-light);
+    color: var(--success);
+    border-color: var(--success-light);
+}
+
+/* --- ACTIONS GRID --- */
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    color: #FFF;
+    text-decoration: none;
+    transition: filter 0.2s;
+}
+
+.btn:active {
+    filter: brightness(0.85);
+}
+
+.btn .material-icons-round {
+    font-size: 20px;
+}
+
+.btn-nav {
+    background: var(--nav-blue);
+    grid-column: span 2; /* Make navigation span full width */
+    font-size: 16px;
+    padding: 16px;
+}
+
+.btn-call {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-whatsapp {
+    background: var(--whatsapp);
+    color: #FFF;
+}
+
+/* --- LOADER --- */
+.loader {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Utility to hide loader */
+.loader.hidden {
+    display: none;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.empty-state .material-icons-round {
+    font-size: 48px;
+    color: var(--text-tertiary);
+    margin-bottom: 16px;
+}
